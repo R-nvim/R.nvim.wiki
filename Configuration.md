@@ -1,4 +1,4 @@
-## Minimal `~/.config/nvim` directory to try R.nvim
+## Minimal configuration
 
 The minimal `~/.config/nvim` directory to try R.nvim contains just one file: `init.lua`. In this example, we use [lazy.nvim](https://github.com/folke/lazy.nvim) as plugin manager.
 
