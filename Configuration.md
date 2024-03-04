@@ -1,6 +1,18 @@
+## Zero configuration (not recommended)
+
+`R.nvim` requires no configuration (even an `init.vim` or `init.lua` is optional). If you didn't have a `~/.config/nvim` directory, the commands below would be enough to install `R.nvim`:
+
+```
+mkdir -p ~/.config/nvim/pack/myplugins/start
+cd ~/.config/nvim/pack/myplugins/start
+git clone https://github.com/R-nvim/R.nvim
+```
+
+However, note that without `cmp-r` you won't get auto-completion, and, without a tree-sitter parser for "r", you won't be able to send functions to R Console. Creating an `init.lua` and using a plugin manager is highly recommended.
+
 ## Minimal configuration
 
-The minimal `~/.config/nvim` directory suggested here to try `R.nvim` contains just one file: `init.lua`. In this example:
+The minimal `~/.config/nvim` directory suggested here contains just one file: `init.lua`. In this example:
 
 - The plugin manager is [lazy.nvim](https://github.com/folke/lazy.nvim).
 - Besides `R.nvim`, we install `cmp-r` and `nvim-cmp` (for auto-completion), and `nvim-treesitter` (required to send functions to R Console).
