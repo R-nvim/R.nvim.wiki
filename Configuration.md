@@ -10,6 +10,32 @@ git clone https://github.com/R-nvim/R.nvim
 
 However, note that without `cmp-r` you won't get auto-completion, and, without a tree-sitter parser for "r", you won't be able to send functions to R Console. Creating an `init.lua` and using a plugin manager is highly recommended.
 
+## Almost Zero configuration (not recommended)
+
+This is the same as above plus `nvim-cmp` and `cmp-r`:
+
+```
+cd ~/.config/nvim/pack/myplugins/start
+git clone https://github.com/R-nvim/cmp-r
+git clone https://github.com/hrsh7th/nvim-cmp
+```
+
+But now we need an `init.lua` to configure `nvim-cmp`:
+
+`~/.config/nvim/init.lua`:
+
+```lua
+local cmp = require('cmp')
+cmp.setup({
+	sources = cmp.config.sources({{ name = 'cmp_r' }}),
+	mapping = cmp.mapping.preset.insert({
+		['<CR>'] = cmp.mapping.confirm({ select = false }),
+		['<C-n>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert, }),
+		['<C-p>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert, }),
+	})
+})
+```
+
 ## Minimal configuration
 
 The minimal `~/.config/nvim` directory suggested here contains just one file: `init.lua`. In this example:
