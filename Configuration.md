@@ -1,39 +1,37 @@
-## Zero configuration (not recommended)
+## Almost Zero configuration (not recommended)
 
-`R.nvim` requires no configuration (even an `init.vim` or `init.lua` is optional). If you didn't have a `~/.config/nvim` directory, the commands below would be enough to install `R.nvim`:
+We need `cmp-r` for auto-completion and tree-sitter parsers for "r", "markdown" and "rnoweb". Hence, if you didn't have a `~/.config/nvim` directory, the commands below would be enough to install `R.nvim` using Neovim's built-in plugin manager:
 
 ```
 mkdir -p ~/.config/nvim/pack/myplugins/start
 cd ~/.config/nvim/pack/myplugins/start
 git clone https://github.com/R-nvim/R.nvim
-```
-
-However, note that without `cmp-r` you won't get auto-completion, and, without a tree-sitter parser for "r", you won't be able to send functions to R Console. Creating an `init.lua` and using a plugin manager is highly recommended.
-
-## Almost Zero configuration (not recommended)
-
-This is the same as above plus `nvim-cmp` and `cmp-r`:
-
-```
-cd ~/.config/nvim/pack/myplugins/start
 git clone https://github.com/R-nvim/cmp-r
 git clone https://github.com/hrsh7th/nvim-cmp
+git clone https://github.com/nvim-treesitter/nvim-treesitter
 ```
 
-But now we need an `init.lua` to configure `nvim-cmp`:
+Now we need an `init.lua` to configure `nvim-cmp`:
 
 `~/.config/nvim/init.lua`:
 
 ```lua
 local cmp = require('cmp')
 cmp.setup({
-	sources = cmp.config.sources({{ name = 'cmp_r' }}),
-	mapping = cmp.mapping.preset.insert({
-		['<CR>'] = cmp.mapping.confirm({ select = false }),
-		['<C-n>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert, }),
-		['<C-p>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert, }),
-	})
+  sources = cmp.config.sources({{ name = 'cmp_r' }}),
+  mapping = cmp.mapping.preset.insert({
+    ['<CR>'] = cmp.mapping.confirm({ select = false }),
+    ['<C-n>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert, }),
+    ['<C-p>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert, }),
+  })
 })
+```
+
+And, finally, start `nvim` and install the missing parsers:
+
+```
+:TSInstall r
+:TSInstall rnoweb
 ```
 
 ## Minimal configuration
