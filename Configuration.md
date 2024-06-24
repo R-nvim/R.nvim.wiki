@@ -118,3 +118,7 @@ require("lazy").setup({
 ```
 
 The command `:RMapsDesc` will display the list of `R.nvim` key bindings.
+
+## Other example
+
+<https://www.lazyvim.org/extras/lang/r>
