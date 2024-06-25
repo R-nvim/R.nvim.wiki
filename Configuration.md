@@ -119,6 +119,6 @@ require("lazy").setup({
 
 The command `:RMapsDesc` will display the list of `R.nvim` key bindings.
 
-## Other example
-
+## Other examples
+This resource shows another way to set up a complete R development environment for neovim including `R.nvim` as well as other useful plugins:
 <https://www.lazyvim.org/extras/lang/r>
