@@ -4,7 +4,7 @@ The `lintr` [package](https://lintr.r-lib.org/) allows you to check your R code 
 
 ### Installation
 
-Before using the `lintr` capabilities, you first need to configure the R `languageserver` R [package] (https://github.com/REditorSupport/languageserver) which is used to provide the linting capabilities.
+Before using the `lintr` capabilities, you first need to configure the R `languageserver` R [package](https://github.com/REditorSupport/languageserver) which is used to provide the linting capabilities.
 
 To use the `languageserver` in NeoVim, we first need to configure [`nvim-lspconfig`](https://github.com/neovim/nvim-lspconfig). This can be done by using this in your `lspconfig.lua` file (or whatever it is named):
 
