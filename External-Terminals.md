@@ -10,7 +10,7 @@ By default, `R.nvim` uses the terminal emulator built into Neovim. However, you 
 6. alacritty
 7. xterm
 
-### Kitty Terminal
+### Kitty terminal
 
 To use the `kitty` terminal with `R.nvim`, follow these steps:
 
@@ -27,7 +27,7 @@ bindsym $mod+Return exec kitty -1 --instance-group "kitty_sock" -o allow_remote_
 In the `R.nvim` configuration table, set the `external_term` option to the command that will be used to open a terminal:
 
 ```lua
-txternal_term = "/usr/bin/kitten @ --to unix:/tmp/kitty_sock launch --type window --location=vsplit --keep-focus --cwd=current",
+external_term = "/usr/bin/kitten @ --to unix:/tmp/kitty_sock launch --type window --location=vsplit --keep-focus --cwd=current",
 ```
 
 The R session will now be opened in a `kitty` terminal.
