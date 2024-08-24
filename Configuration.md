@@ -1,45 +1,9 @@
-## Almost Zero configuration (not recommended)
-
-We need `cmp-r` for auto-completion and tree-sitter parsers for "r", "markdown" and "rnoweb". Hence, if you didn't have a `~/.config/nvim` directory, the commands below would be enough to install `R.nvim` using Neovim's built-in plugin manager:
-
-```
-mkdir -p ~/.config/nvim/pack/myplugins/start
-cd ~/.config/nvim/pack/myplugins/start
-git clone https://github.com/R-nvim/R.nvim
-git clone https://github.com/R-nvim/cmp-r
-git clone https://github.com/hrsh7th/nvim-cmp
-git clone https://github.com/nvim-treesitter/nvim-treesitter
-```
-
-Now we need an `init.lua` to configure `nvim-cmp`:
-
-`~/.config/nvim/init.lua`:
-
-```lua
-local cmp = require('cmp')
-cmp.setup({
-  sources = cmp.config.sources({{ name = 'cmp_r' }}),
-  mapping = cmp.mapping.preset.insert({
-    ['<CR>'] = cmp.mapping.confirm({ select = false }),
-    ['<C-n>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert, }),
-    ['<C-p>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert, }),
-  })
-})
-```
-
-And, finally, start `nvim` and install the missing parsers:
-
-```
-:TSInstall r
-:TSInstall rnoweb
-```
-
 ## Minimal configuration
 
 The minimal `~/.config/nvim` directory suggested here contains just one file: `init.lua`. In this example:
 
 - The plugin manager is [lazy.nvim](https://github.com/folke/lazy.nvim).
-- Besides `R.nvim`, we install `cmp-r` and `nvim-cmp` (for auto-completion), and `nvim-treesitter` (required to send functions to R Console).
+- Besides `R.nvim`, we install `cmp-r` and `nvim-cmp` (for auto-completion), and `nvim-treesitter` with highlighting enabled (required to send functions to R Console).
 - We set the mappings of `nvim-cmp` to use `<Tab>` for selecting menu items.
 
 `~/.config/nvim/init.lua`:
@@ -80,6 +44,9 @@ require("lazy").setup({
 	  "markdown_inline",
 	  "rnoweb",
 	},
+	highlight = {
+	  enable = true,
+	},
       })
     end,
   },
@@ -115,6 +82,8 @@ require("lazy").setup({
     end,
   },
 }, {})
+
+-- vim: sw=2 noexpandtab
 ```
 
 The command `:RMapsDesc` will display the list of `R.nvim` key bindings.
