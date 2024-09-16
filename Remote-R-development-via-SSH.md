@@ -171,7 +171,7 @@ browseURL("report.html")
 
 Or have a shortcut which will call `rmarkdown::render()` followed by `browserURL()`. The function could look something like this:
 ```r
-render_and_view <- function(current_filename) {
+.render_and_view <- function(current_filename) {
   rmarkdown::render(current_filename, output_format = "html_document")
   browseURL(gsub(current_filename, "[.]Rmd$", ".html"))
 }
