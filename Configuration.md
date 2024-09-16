@@ -88,6 +88,22 @@ require("lazy").setup({
 
 The command `:RMapsDesc` will display the list of `R.nvim` key bindings.
 
+## Using `params` in R Markdown
+With this shortcut you can read `YAML` header of the `.Rmd` file (the saved version of the file) into the `params` variable.
+
+```lua
+  {
+    "R-nvim/R.nvim",
+    keys = {
+      {
+        "<LocalLeader>pr",
+        "<cmd>lua require('r.send').cmd('params <- lapply(knitr::knit_params(readLines(\"' .. vim.fn.expand(\"%:p\") .. '\")), function(x) x$value); class(params) <- \"knit_param_list\"')<CR>",
+        desc = "read params from the YAML header",
+      },
+    }
+  }
+```
+
 ## Other examples
 This resource shows another way to set up a complete R development environment for neovim including `R.nvim` as well as other useful plugins:
 <https://www.lazyvim.org/extras/lang/r>
