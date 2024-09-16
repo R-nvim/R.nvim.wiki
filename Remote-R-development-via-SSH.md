@@ -79,6 +79,8 @@ Here's one approach.
 
 **Warning:** This assumes that only you can connect to local ports on the remote machine you are working on. If you are using a shared host you might need to use additional security measures such at HTTP authentication.
 
+This should go into your `~/.Rprofile`.
+
 ```r
 # open a real URL using opener xdg-open
 .browse_real_URL <- function(url) {
