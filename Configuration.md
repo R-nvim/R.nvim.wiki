@@ -43,6 +43,7 @@ require("lazy").setup({
 	  "markdown",
 	  "markdown_inline",
 	  "rnoweb",
+          "yaml",
 	},
 	highlight = {
 	  enable = true,
