@@ -163,16 +163,8 @@ options(
 ```
 
 ## Opening knitted files
-R.nvim will automatically try to open rendered  `.rmd`/`.qmd` files. However currently it doesn't know how to call an R function set via `options(browser = ...)` ([#232](https://github.com/R-nvim/R.nvim/issues/232)). You could either open the file manually:
+R.nvim will automatically try to open rendered  `.rmd` files if `open_html` is set to `open`. Alternatively you can call manually:
 
 ```r
 browseURL("report.html")
-```
-
-Or have a shortcut which will call `rmarkdown::render()` followed by `browserURL()`. The function could look something like this:
-```r
-.render_and_view <- function(current_filename) {
-  rmarkdown::render(current_filename, output_format = "html_document")
-  browseURL(gsub(current_filename, "[.]Rmd$", ".html"))
-}
 ```
