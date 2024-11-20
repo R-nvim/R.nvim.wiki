@@ -90,6 +90,8 @@ require("lazy").setup({
 The command `:RMapsDesc` will display the list of `R.nvim` key bindings.
 
 ## Using `params` in R Markdown
+_This is no longer required since R.nvim automatically sets `params` based on the YAML header._
+
 With this shortcut you can read `YAML` header of the `.Rmd` file (the saved version of the file) into the `params` variable.
 
 ```lua
