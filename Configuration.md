@@ -126,6 +126,20 @@ You can also bind this to a shortcut to open the browser:
       },
 ```
 
+## Support for webr and pyodide
+
+Add this to your `nvim-treesitter` configuration to get `webr` and `pyodide` recognized as `r` and `python` respectively:
+
+```lua
+    {
+        "nvim-treesitter/nvim-treesitter",
+        config = function ()
+            vim.treesitter.language.register("r", "webr")
+            vim.treesitter.language.register("python", "pyodide")
+        end,
+    }
+```
+
 ## Other examples
 This resource shows another way to set up a complete R development environment for neovim including `R.nvim` as well as other useful plugins:
 <https://www.lazyvim.org/extras/lang/r>
