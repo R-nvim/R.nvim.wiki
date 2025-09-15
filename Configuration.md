@@ -126,6 +126,25 @@ You can also bind this to a shortcut to open the browser:
       },
 ```
 
+Please note that httpgd is not currently hosted on CRAN due to an [issue](https://github.com/nx10/httpgd/issues/218) with some upstream dependencies. The package maintainer suggests that users install the package from github.
+
+```r
+remotes::install_github("nx10/httpgd")
+# Alternatively R-Universe still hosts the package
+install.packages('httpgd', repos = c('https://remlapmot.r-universe.dev'))
+```
+
+## Using `terminalgraphics` as the default graphics device
+
+[Terminalgraphics](https://codeberg.org/djvanderlaan/terminalgraphics) is an R-package that defines a graphics device and functions for graphical output in terminal emulators that support graphical output. Currently terminals that support the Terminal Graphics Protocol and terminal supporting Sixel are supported.
+
+You can add this to your `.Rprofile` file to use the R package `terminalgraphics` as the default graphics device using these settings as recommended by the package maintainer:
+
+```r
+options(device = terminalgraphics::tgp, term_col = TRUE)
+```
+For more information about the `terminalgraphics` package and for a list of supported terminal emulators please refer to the [package repository](https://codeberg.org/djvanderlaan/terminalgraphics).
+
 ## Support for webr and pyodide
 
 Add this to your `nvim-treesitter` configuration to get `webr` and `pyodide` recognized as `r` and `python` respectively:
