@@ -111,7 +111,7 @@ With this shortcut you can read `YAML` header of the `.Rmd` file (the saved vers
 You can add this to your `.Rprofile` file to use the modern `httpgd` device as the default graphics device:
 
 ```r
-options(device=httpgd:hgd)
+options(device=httpgd::hgd)
 ```
 
 This requires `httpgd` package to be installed.
