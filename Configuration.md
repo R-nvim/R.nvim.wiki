@@ -139,7 +139,7 @@ install.packages('httpgd', repos = c('https://remlapmot.r-universe.dev'))
 
 [Terminalgraphics](https://cran.r-project.org/web/packages/terminalgraphics/index.html) is an R package that defines a graphics device and functions for graphical output in terminal emulators that support graphical output, such as Kitty and WezTerm.
 
-You can add this to your `.Rprofile` file to use the R package `terminalgraphics` as the default graphics device using these settings as recommended by the package maintainer:
+If you run R in an external terminal emulator or split pane, you can add this to your `.Rprofile` file to use the R package `terminalgraphics` as the default graphics device using these settings as recommended by the package maintainer:
 
 ```r
 options(device = terminalgraphics::tgp, term_col = TRUE)
