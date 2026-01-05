@@ -3,7 +3,7 @@
 The minimal `~/.config/nvim` directory suggested here contains just one file: `init.lua`. In this example:
 
 - The plugin manager is [lazy.nvim](https://github.com/folke/lazy.nvim).
-- Besides `R.nvim`, we install `cmp-r` and `nvim-cmp` (for auto-completion), and `nvim-treesitter` with highlighting enabled (required to send functions to R Console).
+- Besides `R.nvim`, we install `nvim-cmp` and `cmp-nvim-lsp` (for auto-completion, but it could be `blink.cmp` as well), and `nvim-treesitter` with highlighting enabled (required to send functions to R Console).
 - We set the mappings of `nvim-cmp` to use `<Tab>` for selecting menu items.
 
 `~/.config/nvim/init.lua`:
@@ -52,12 +52,13 @@ require("lazy").setup({
     end,
   },
 
+  "hrsh7th/cmp-nvim-lsp",
   {
     "hrsh7th/nvim-cmp",
     config = function()
       local cmp = require("cmp")
       cmp.setup({
-	sources = {{ name = "cmp_r" }},
+	sources = {{ name = "nvim_lsp" }},
 	mapping = cmp.mapping.preset.insert({
 	  ['<CR>'] = cmp.mapping.confirm({ select = false }),
 	  -- During auto-completion, press <Tab> to select the next item.
@@ -91,7 +92,7 @@ The command `:RMapsDesc` will display the list of `R.nvim` key bindings.
 
 ## Using `params` in R Markdown
 
-With this shortcut you can read `YAML` header of the `.Rmd` file (the saved version of the file) into the `params` variable.
+With this shortcut, you can read the YAML` header of the `.Rmd` file (the saved version of the file) into the `params` variable.
 
 ```lua
   {
@@ -126,24 +127,24 @@ You can also bind this to a shortcut to open the browser:
       },
 ```
 
-Please note that httpgd is not currently hosted on CRAN due to an [issue](https://github.com/nx10/httpgd/issues/218) with some upstream dependencies. The package maintainer suggests that users install the package from github.
+Please note that httpgd is not currently hosted on CRAN due to an [issue](https://github.com/nx10/httpgd/issues/218) with some upstream dependencies. The package maintainer suggests that users install the package from GitHub.
 
 ```r
 remotes::install_github("nx10/httpgd")
-# Alternatively R-Universe still hosts the package
+# Alternatively, R-Universe still hosts the package
 install.packages('httpgd', repos = c('https://remlapmot.r-universe.dev'))
 ```
 
 ## Using `terminalgraphics` as the default graphics device
 
-[Terminalgraphics](https://codeberg.org/djvanderlaan/terminalgraphics) is an R-package that defines a graphics device and functions for graphical output in terminal emulators that support graphical output. Currently terminals that support the Terminal Graphics Protocol and terminal supporting Sixel are supported.
+[Terminalgraphics](https://cran.r-project.org/web/packages/terminalgraphics/index.html) is an R package that defines a graphics device and functions for graphical output in terminal emulators that support graphical output, such as Kitty and WezTerm.
 
 You can add this to your `.Rprofile` file to use the R package `terminalgraphics` as the default graphics device using these settings as recommended by the package maintainer:
 
 ```r
 options(device = terminalgraphics::tgp, term_col = TRUE)
 ```
-For more information about the `terminalgraphics` package and for a list of supported terminal emulators please refer to the [package repository](https://codeberg.org/djvanderlaan/terminalgraphics).
+For more information about the `terminalgraphics` package and for a list of supported terminal emulators, please refer to the [package repository](https://codeberg.org/djvanderlaan/terminalgraphics).
 
 ## Support for webr and pyodide
 
@@ -160,5 +161,5 @@ Add this to your `nvim-treesitter` configuration to get `webr` and `pyodide` rec
 ```
 
 ## Other examples
-This resource shows another way to set up a complete R development environment for neovim including `R.nvim` as well as other useful plugins:
+This resource shows another way to set up a complete R development environment for Neovim, including `R.nvim` as well as other useful plugins:
 <https://www.lazyvim.org/extras/lang/r>
