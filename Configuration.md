@@ -31,7 +31,6 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   "R-nvim/R.nvim",
-  "R-nvim/cmp-r",
   {
     "nvim-treesitter/nvim-treesitter",
     run = ":TSUpdate",
@@ -80,7 +79,6 @@ require("lazy").setup({
 	  end, { 'i', 's' }),
 	}),
       })
-      require("cmp_r").setup({ })
     end,
   },
 }, {})
@@ -159,7 +157,3 @@ Add this to your `nvim-treesitter` configuration to get `webr` and `pyodide` rec
         end,
     }
 ```
-
-## Other examples
-This resource shows another way to set up a complete R development environment for Neovim, including `R.nvim` as well as other useful plugins:
-<https://www.lazyvim.org/extras/lang/r>
