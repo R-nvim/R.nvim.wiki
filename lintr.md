@@ -23,7 +23,7 @@ end
 The location of the `.lintr` file can be set in the `.Rprofile` file:
 
 ```r
-lintr.linter_file = "~/.lintr",
+options(lintr.linter_file = "~/.lintr")
 ```
 
 Here is a minimal `.lintr` file that set the maximum line length to 120 characters and disables the commented code linter:
