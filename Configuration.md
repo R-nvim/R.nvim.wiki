@@ -71,3 +71,7 @@ Add this to your `nvim-treesitter` configuration to get `webr` and `pyodide` rec
         end,
     }
 ```
+
+## See also
+
+[R.nvim-config-examples](https://github.com/R-nvim/R.nvim-config-examples)
