@@ -1,6 +1,35 @@
 ## Minimal configuration
 
-This subsection was temporarily deleted and should be rewritten when Neovim 0.12 is released.
+Below is a minimal `init.lua` for `R.nvim`:
+
+```lua
+vim.pack.add({
+    "https://github.com/romus204/tree-sitter-manager.nvim",
+    "https://github.com/saghen/blink.lib",
+    "https://github.com/Saghen/blink.cmp",
+    "https://github.com/R-nvim/R.nvim"
+})
+
+require("tree-sitter-manager").setup({
+    -- Possibly embedded in Quarto
+    ensure_installed = {
+        "yaml",
+    },
+    -- Everything else
+    auto_install = true,
+})
+
+require("blink-cmp").setup({
+    sources = {
+        default = {
+            "lsp",
+            "path",
+        },
+    },
+    signature = { enabled = true },
+})
+```
+
 
 ## Using `params` in R Markdown
 
