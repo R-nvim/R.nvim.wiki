@@ -1,6 +1,13 @@
-## Minimal configuration
+## Minimal `init.lua`
 
-Below is a minimal `init.lua` for `R.nvim`:
+`R.nvim` does not require any configuration to work, but it
+requires `tree-sitter` configured to send code to R.
+
+A completion plugin is required for autocompletion.
+
+### For Neovim >= 0.12
+
+In this example, we use the built-in `vim.pack` module to install the plugins, and `tree-sitter-manager` to install tree-sitter parsers.
 
 ```lua
 vim.pack.add({
@@ -11,10 +18,8 @@ vim.pack.add({
 })
 
 require("tree-sitter-manager").setup({
-    -- Possibly embedded in Quarto
-    ensure_installed = {
-        "yaml",
-    },
+    -- Possibly embedded in Quarto, RMarkdown, Rnoweb, and RTypst
+    ensure_installed = { "yaml" },
     -- Everything else
     auto_install = true,
 })
@@ -30,6 +35,67 @@ require("blink-cmp").setup({
 })
 ```
 
+### For Neovim 0.11.4
+
+The `vim.pack` module is not available in Neovim 0.11.4, and we use `lazy.nvim` as plugin manager.
+Neovim 0.11.4 requires the "master" branch of `nvim-treesitter` and the "v1" branch of `blink.cmp`.
+
+```lua
+-- Bootstrap lazy.nvim
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+    local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+    local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
+    if vim.v.shell_error ~= 0 then
+        vim.api.nvim_echo({
+            { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+            { out, "WarningMsg" },
+            { "\nPress any key to exit..." },
+        }, true, {})
+        vim.fn.getchar()
+        os.exit(1)
+    end
+end
+vim.opt.rtp:prepend(lazypath)
+
+-- Setup lazy.nvim
+require("lazy").setup({
+    spec = {
+        {
+            "nvim-treesitter/nvim-treesitter",
+            branch = "master",
+            config = function()
+                local langs = { "r", "markdown", "markdown_inline", "rnoweb", "typst", "yaml", "csv" }
+                vim.api.nvim_create_autocmd("FileType", {
+                    pattern = langs,
+                    callback = function() vim.treesitter.start() end,
+                })
+
+            end,
+        },
+        {
+            "saghen/blink.cmp",
+            branch = "v1",
+            opts = {
+                sources = {
+                    default = {
+                        "lsp",
+                        "path",
+                    },
+                },
+            },
+            signature = { enabled = true },
+        }
+    },
+    "R-nvim/R.nvim",
+})
+```
+
+After creating the above `init.lua`, start Neovim and run the command:
+
+```
+:TSInstall r markdown markdown_inline rnoweb typst yaml csv
+```
 
 ## Using `params` in R Markdown
 
